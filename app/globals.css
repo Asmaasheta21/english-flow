@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-coral-500 to-coral-600 text-white px-6 py-3 rounded-xl font-semibold 
+           transition-all duration-200 hover:shadow-lg hover:from-coral-600 hover:to-coral-700
+           active:scale-95 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply bg-white text-gray-700 border-2 border-gray-200 px-6 py-3 rounded-xl 
+           font-semibold transition-all hover:border-teal-300 hover:bg-teal-50 active:scale-95;
+  }
+  .btn-teal {
+    @apply bg-gradient-to-r from-teal-500 to-teal-600 text-white px-6 py-3 rounded-xl font-semibold 
+           transition-all hover:shadow-lg active:scale-95;
+  }
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-coral-500 to-teal-500 bg-clip-text text-transparent;
+  }
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+}
+
+
+/* Dark Mode */
+.dark body {
+  @apply bg-gray-900 text-gray-100;
+}
+
+.dark .bg-white {
+  @apply bg-gray-800;
+}
+
+.dark .bg-gray-50 {
+  @apply bg-gray-900;
+}
+
+.dark .text-gray-900 {
+  @apply text-gray-100;
+}
+
+.dark .text-gray-700 {
+  @apply text-gray-300;
+}
+
+.dark .text-gray-600 {
+  @apply text-gray-400;
+}
+
+
+.dark .border-gray-200 {
+  @apply border-gray-700;
+}
+
+.dark .border-gray-100 {
+  @apply border-gray-700;
+}
+
+.dark .bg-gray-100 {
+  @apply bg-gray-700;
+}
+
+.dark .bg-gray-200 {
+  @apply bg-gray-700;
+}
+
+.dark .hover\:bg-gray-50:hover {
+  @apply bg-gray-700;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  @apply bg-gray-600;
+}
+
+.dark .hover\:bg-gray-200:hover {
+  @apply bg-gray-600;
+}
+
+.dark .bg-coral-50 {
+  @apply bg-coral-900/20;
+}
+
+.dark .bg-teal-50 {
+  @apply bg-teal-900/20;
+}
+
+.dark .bg-amber-50 {
+  @apply bg-amber-900/20;
+}
+
+.dark .bg-purple-50 {
+  @apply bg-purple-900/20;
+}
+
+.dark .bg-green-50 {
+  @apply bg-green-900/20;
+}
+
+.dark .bg-blue-50 {
+  @apply bg-blue-900/20;
+}
+
+.dark .bg-red-50 {
+  @apply bg-red-900/20;
+}
+
+.dark .bg-primary-50 {
+  @apply bg-primary-900/20;
+}
+
+.dark .bg-gray-50\/50 {
+  @apply bg-gray-800/50;
+}
+
+.dark .bg-white\/80 {
+  @apply bg-gray-800/80;
+}
+
+.dark .bg-gradient-to-r.from-coral-50.to-teal-50 {
+  @apply from-gray-800 to-gray-800;
+}
+
+.dark .bg-gradient-to-br.from-coral-50.via-white.to-teal-50 {
+  @apply from-gray-900 via-gray-900 to-gray-900;
+}
+
+.dark .bg-gradient-to-r.from-primary-50.to-secondary-50 {
+  @apply from-gray-800 to-gray-800;
+}
+
+.dark .bg-gradient-to-br.from-primary-50.via-white.to-secondary-50 {
+  @apply from-gray-900 via-gray-900 to-gray-900;
+}
+
+.dark .bg-gradient-to-r.from-coral-50.to-teal-50 {
+  @apply from-gray-800 to-gray-800;
+}
+
+.dark textarea {
+  @apply bg-gray-800 border-gray-700 text-gray-100;
+}
+
+.dark input {
+  @apply bg-gray-800 border-gray-700 text-gray-100;
+}
+
+.dark .glass-card {
+  @apply bg-gray-800/80 border-gray-700/20;
+}
+
+/* Dark mode toggle button */
+.dark-mode-toggle {
+  @apply p-2 rounded-xl transition-colors;
+}
+
+.dark-mode-toggle:hover {
+  @apply bg-gray-100 dark:bg-gray-700;
+}
