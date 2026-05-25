@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { MessageCircle, Brain, Gamepad2, BarChart3, Mic, Menu, X, Sparkles, Calendar, Wand2, Users } from "lucide-react";
+import { MessageCircle, Brain, Gamepad2, BarChart3, Mic, Menu, X, Sparkles, Calendar, Wand2 } from "lucide-react";
 import DarkModeToggle from "./DarkModeToggle";
 
 const navItems = [
@@ -14,7 +14,6 @@ const navItems = [
   { href: "/challenges", label: "Challenges", icon: Calendar },
   { href: "/ai-correction", label: "AI Fix", icon: Wand2 },
   { href: "/speak", label: "Speak", icon: Mic },
-  { href: "/community", label: "Community", icon: Users },
   { href: "/progress", label: "Progress", icon: BarChart3 },
 ];
 

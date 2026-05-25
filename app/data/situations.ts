@@ -1452,6 +1452,151 @@ export const situations: SituationCard[] = [
     },
     relatedWords: ["intention", "sacred", "non-negotiable", "buffer", "decision fatigue", "ritual"]
   },
+  {
+    id: 51,
+    category: "Work",
+    emoji: "🎯",
+    situation: "Persuading stakeholders to change direction",
+    context: "The team wants to stick to a failing plan. You need to convince leadership to pivot without making anyone defensive.",
+    baseExpression: "I think we should do something else.",
+    baseArabic: "أعتقد إننا لازم نعمل حاجة تانية.",
+    alternatives: [
+      { expression: "The data suggests we may be optimizing the wrong path.", tone: "professional", whenToUse: "When you have evidence to back the pivot", example: "The data suggests we may be optimizing the wrong path. Our user retention dropped 20% since we introduced the new feature." },
+      { expression: "What if we reframed this as a learning opportunity?", tone: "polite", whenToUse: "When you want to depersonalize the failure", example: "What if we reframed this as a learning opportunity? We now know what doesn't work, which is valuable information." },
+      { expression: "I want to challenge us to think bigger on this one.", tone: "professional", whenToUse: "When elevating the conversation beyond the current plan", example: "I want to challenge us to think bigger. Instead of fixing this feature, what if we solved the underlying user need differently?" },
+      { expression: "I see the merit in what we've built, but the market is telling us something different.", tone: "polite", whenToUse: "When acknowledging effort before suggesting change", example: "I see the merit in what we've built, but the market is telling us something different. Users want simplicity, not more features." },
+      { expression: "Let's be intellectually honest — this isn't working.", tone: "direct", whenToUse: "With trusted colleagues who value candor", example: "Let's be intellectually honest — this isn't working. The sooner we admit it, the sooner we build something that does." },
+      { expression: "I'd like to propose a controlled experiment rather than a full pivot.", tone: "professional", whenToUse: "When you need to reduce perceived risk", example: "I'd like to propose a controlled experiment. Let's test the new approach with 5% of users for two weeks before committing." },
+    ],
+    movieExample: {
+      movie: "Moneyball",
+      scene: "Billy Beane challenges traditional scouting",
+      dialogue: ["Billy: The problem we're trying to solve is that there are rich teams and there are poor teams.", "Billy: Then there's fifty feet of crap, and then there's us.", "Billy: It's an unfair game. And now we've been gutted. We're organ donors for the rich."],
+      note: "Billy doesn't attack people — he attacks the system. 'The problem we're trying to solve' frames disagreement as shared problem-solving."
+    },
+    practice: {
+      prompt: "Your team has spent 6 months on a feature that users hate. Write a 3-sentence message to your manager proposing a pivot without throwing the team under the bus.",
+      hints: ["Lead with user data, not opinion", "Acknowledge the team's effort", "Propose a low-risk next step"],
+      sampleAnswer: "Our beta feedback shows only 8% of users find the dashboard useful — the rest say it's overwhelming. The team built exactly what we spec'd; the issue is that we spec'd the wrong thing. I'd like to propose a 2-week design sprint focused on the one metric users actually care about: time-to-insight."
+    },
+    relatedWords: ["pivot", "reframe", "experiment", "intellectually honest", "merit", "optimize"]
+  },
+  {
+    id: 52,
+    category: "Work",
+    emoji: "📧",
+    situation: "Writing a diplomatic disagreement email",
+    context: "You strongly disagree with a decision but need to maintain the relationship. Your email must be firm, respectful, and solution-oriented.",
+    baseExpression: "I don't agree with this.",
+    baseArabic: "مش موافق على كده.",
+    alternatives: [
+      { expression: "I see this differently and want to share my perspective.", tone: "polite", whenToUse: "Opening a respectful disagreement", example: "I see this differently and want to share my perspective. I believe the short-term gain may create long-term liability." },
+      { expression: "I want to play devil's advocate for a moment.", tone: "professional", whenToUse: "When you want to stress-test an idea without attacking", example: "I want to play devil's advocate for a moment. What happens to our support team if 10,000 users encounter this bug on day one?" },
+      { expression: "I respect the decision, but I need to flag a risk that keeps me up at night.", tone: "polite", whenToUse: "When you want to escalate concern without undermining authority", example: "I respect the decision, but I need to flag a risk that keeps me up at night: our security review never covered this integration." },
+      { expression: "I think we're solving the wrong problem beautifully.", tone: "direct", whenToUse: "When the execution is good but the strategy is off", example: "I think we're solving the wrong problem beautifully. The onboarding flow is flawless — but users don't abandon because of onboarding." },
+      { expression: "Could we stress-test this assumption before committing?", tone: "professional", whenToUse: "When you want to pause without blocking", example: "Could we stress-test this assumption before committing? I'm concerned we're betting on user behavior that our research doesn't support." },
+      { expression: "I want to be a good partner here, which means being honest even when it's uncomfortable.", tone: "polite", whenToUse: "When trust is high and you need to deliver hard truth", example: "I want to be a good partner here, which means being honest even when it's uncomfortable. I don't think this timeline is achievable without sacrificing quality." },
+    ],
+    movieExample: {
+      movie: "The Social Network",
+      scene: "Eduardo challenges the dilution of his shares",
+      dialogue: ["Eduardo: You set me up.", "Mark: You're going to blame me because you were the business head of the company?", "Eduardo: You set me up!", "Mark: Your best friend is suing you for six hundred million dollars."],
+      note: "Eduardo's disagreement becomes personal because he leads with accusation. Better: 'I want to understand the math behind this dilution before we move forward.'"
+    },
+    practice: {
+      prompt: "Your client wants to launch a product you believe is unsafe. Write an email that protects your professional integrity without burning the relationship.",
+      hints: ["Separate the person from the decision", "Offer an alternative path", "Document your concern professionally"],
+      sampleAnswer: "I want to flag a concern before we proceed. In my professional assessment, the current build doesn't meet the safety standards we agreed on in our contract. I'm not comfortable signing off in its current state. However, I believe we can get there in 10 days with the fixes I outlined in the attached doc. I'm available for a call today to walk through it together."
+    },
+    relatedWords: ["devil's advocate", "stress-test", "liability", "perspective", "flag", "assumption"]
+  },
+  {
+    id: 53,
+    category: "Work",
+    emoji: "🗣️",
+    situation: "Explaining a complex idea to a non-expert",
+    context: "You need to explain something technical to someone who doesn't have your background. Clarity is kindness.",
+    baseExpression: "It's complicated.",
+    baseArabic: "ده معقد.",
+    alternatives: [
+      { expression: "Think of it like a traffic jam...", tone: "friendly", whenToUse: "Using analogies to bridge knowledge gaps", example: "Think of it like a traffic jam: too many requests tried to use the same road at once, and everything gridlocked." },
+      { expression: "The short version is...", tone: "direct", whenToUse: "When they want the TL;DR", example: "The short version is: our database can't handle the user growth. We need to upgrade the infrastructure." },
+      { expression: "Here's what happened, and here's what it means for you...", tone: "professional", whenToUse: "Connecting technical details to business impact", example: "Here's what happened: the payment gateway timed out. Here's what it means for you: we lost about 50 transactions in 10 minutes." },
+      { expression: "Imagine your brain trying to remember 10,000 phone numbers at once.", tone: "casual", whenToUse: "Explaining memory/CPU issues", example: "Imagine your brain trying to remember 10,000 phone numbers at once. That's what our server was doing. It panicked." },
+      { expression: "The good news is it's fixable. The bad news is it takes time.", tone: "friendly", whenToUse: "Managing expectations after explaining complexity", example: "The good news is it's fixable. The bad news is it takes about 4 hours to deploy the fix safely." },
+      { expression: "I can walk you through the details, or I can just tell you when it'll be fixed.", tone: "polite", whenToUse: "Offering level of detail options", example: "I can walk you through the technical details, or I can just tell you it'll be fixed by 6 PM. Which do you prefer?" },
+    ],
+    movieExample: {
+      movie: "The Imitation Game",
+      scene: "Alan explains Enigma to the team",
+      dialogue: ["Alan: It's a machine. It thinks. It thinks faster than we can.", "Commander: It thinks?", "Alan: Yes. And we need to build a machine that thinks faster than their machine."],
+      note: "Alan uses simple analogies for complex concepts. 'It thinks' is technically wrong but communicationally perfect."
+    },
+    practice: {
+      prompt: "Your CEO asks why the app is slow. The real reason is database indexing. Explain it in 2 sentences.",
+      hints: ["Use a relatable analogy", "Connect it to user experience or money", "Avoid jargon completely"],
+      sampleAnswer: "Think of our database like a library where all the books are piled randomly. Finding one book takes forever. We need to organize the shelves — that's 'indexing' — and it'll make everything 10x faster for users."
+    },
+    relatedWords: ["analogy", "infrastructure", "gridlock", "deploy", "indexing", "expectations"]
+  },
+  {
+    id: 54,
+    category: "Work",
+    emoji: "💼",
+    situation: "Nailing a high-stakes interview answer",
+    context: "You're in an interview for your dream role. You need to sound competent, self-aware, and memorable.",
+    baseExpression: "I am good at this job.",
+    baseArabic: "أنا كويس في الشغلانة دي.",
+    alternatives: [
+      { expression: "The problem I enjoy solving most is...", tone: "professional", whenToUse: "Answering 'Why should we hire you?' with specificity", example: "The problem I enjoy solving most is translating between technical teams and business stakeholders. I speak both languages." },
+      { expression: "My superpower is pattern recognition. I see connections others miss.", tone: "direct", whenToUse: "When you want to stand out with confidence", example: "My superpower is pattern recognition. In my last role, I spotted a churn signal three months before the data team did." },
+      { expression: "I'm not the smartest person in the room, but I'm the most curious.", tone: "friendly", whenToUse: "When humility and hunger are valued", example: "I'm not the smartest person in the room, but I'm the most curious. I ask the questions everyone else is afraid to ask." },
+      { expression: "What excites me about this role is the opportunity to...", tone: "professional", whenToUse: "Connecting your motivation to their mission", example: "What excites me about this role is the opportunity to build products that actually help people learn — not just monetize attention." },
+      { expression: "My biggest failure taught me that...", tone: "polite", whenToUse: "Turning weakness questions into strength stories", example: "My biggest failure taught me that speed without direction is just expensive motion. Now I always align on the 'why' before the 'how.'" },
+      { expression: "I want to work here because your approach to X is the opposite of what I've seen elsewhere.", tone: "professional", whenToUse: "Showing deep research and genuine interest", example: "I want to work here because your approach to user research is the opposite of what I've seen elsewhere. You actually talk to users before building." },
+    ],
+    movieExample: {
+      movie: "The Pursuit of Happyness",
+      scene: "Chris makes an impression at the interview",
+      dialogue: ["Chris: I was arrested for traffic tickets.", "Interviewer: What?", "Chris: I ran. But I couldn't put the toothpaste back in the tube.", "Interviewer: (laughs) Chris, you're an interesting guy."],
+      note: "Chris is honest, unexpected, and memorable. In interviews, being 'interesting' beats being 'perfect.'"
+    },
+    practice: {
+      prompt: "The interviewer asks: 'Tell me about a time you failed.' Give an answer that makes them want to hire you more.",
+      hints: ["Pick a real failure, not a humblebrag", "Show what you learned with specific changed behavior", "Connect it to how you'd handle this role"],
+      sampleAnswer: "Two years ago, I launched a feature without user testing because I was overconfident. It bombed. Zero adoption. I learned that my instincts are a starting point, not a conclusion. Since then, I've interviewed at least 5 users before every launch. At this company, that discipline would mean I respect your user-centered process instead of overriding it."
+    },
+    relatedWords: ["pattern recognition", "curiosity", "alignment", "humility", "memorable", "instincts"]
+  },
+  {
+    id: 55,
+    category: "Work",
+    emoji: "📊",
+    situation: "Presenting data to leadership",
+    context: "You have numbers to share. You want people to actually listen, understand, and act.",
+    baseExpression: "The numbers show...",
+    baseArabic: "الأرقام بتقول...",
+    alternatives: [
+      { expression: "Here's the story the data tells us...", tone: "professional", whenToUse: "When you want to narrative-frame data", example: "Here's the story the data tells us: our users love the product but hate the checkout process." },
+      { expression: "The big picture is...", tone: "casual", whenToUse: "Summarizing complex data simply", example: "The big picture is we're growing 20% month-over-month but our churn is catching up." },
+      { expression: "What jumps out immediately is...", tone: "direct", whenToUse: "Highlighting a surprising finding", example: "What jumps out immediately is that 80% of our support tickets are about the same feature." },
+      { expression: "To put this in perspective...", tone: "professional", whenToUse: "Making numbers relatable", example: "To put this in perspective, that's more users than the population of Iceland." },
+      { expression: "The bottom line is...", tone: "direct", whenToUse: "When people want the conclusion, not the journey", example: "The bottom line is we need to invest in retention or all this growth is wasted." },
+      { expression: "If we only remember one thing from this presentation, it should be...", tone: "professional", whenToUse: "Closing with a memorable takeaway", example: "If we only remember one thing from this presentation, it should be: our best users come from referrals, not ads." },
+    ],
+    movieExample: {
+      movie: "Moneyball",
+      scene: "Peter explains the data to scouts",
+      dialogue: ["Peter: Your goal shouldn't be to buy players. Your goal should be to buy wins.", "Scout: Same thing.", "Peter: No. To buy wins, you buy runs. We need to change the way we think."],
+      note: "Peter reframes the data. Instead of 'here are stats,' he says 'here's what the stats mean for our decisions.'"
+    },
+    practice: {
+      prompt: "Your team meeting is in 5 minutes. You need to explain that sales dropped 15% last month but customer satisfaction is at an all-time high. Frame it positively but honestly.",
+      hints: ["Lead with the positive to maintain morale", "Explain the 'why' behind the drop", "End with a clear action plan"],
+      sampleAnswer: "I want to share some mixed but ultimately encouraging news. Our NPS score hit 72 — the highest ever. However, sales dropped 15% because our competitor launched a discount campaign. The good news? Our customers love us more than ever. Let's discuss a targeted promotion to win back the price-sensitive segment without devaluing our brand."
+    },
+    relatedWords: ["narrative", "churn", "retention", "perspective", "bottom line", "takeaway"]
+  },
 ];
 
 export default situations;

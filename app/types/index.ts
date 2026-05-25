@@ -10,7 +10,7 @@ export interface WordWeb {
   arabic: string;
   nodes: WordNode[];
   commonPhrases: string[];
-  level: "A1" | "A2" | "B1" | "B2";
+  level: "A1" | "A2" | "B1" | "B2" | "C1";
 }
 
 export interface Alternative {
@@ -55,6 +55,11 @@ export interface GameQuestion {
   difficulty: "easy" | "medium" | "hard";
 }
 
+export interface LevelProgress {
+  completed: number;
+  total: number;
+}
+
 export interface UserProgress {
   completedSituations: number[];
   knownWords: string[];
@@ -65,4 +70,11 @@ export interface UserProgress {
   totalWordsLearned: number;
   voiceAttempts: number;
   confidenceLevel: number;
+  aiCorrectionsCount: number;
+  writingSamplesCount: number;
+  estimatedLevel: string;
+  weakSkills: string[];
+  lastRecommendedPractice: string;
+  writingImprovementScore: number;
+  levelProgressByCEFR: Record<string, LevelProgress>;
 }

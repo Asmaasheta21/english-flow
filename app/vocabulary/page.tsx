@@ -8,7 +8,7 @@ import { Brain, Volume2, ArrowRight, Search, Filter, BookOpen } from "lucide-rea
 export default function VocabularyPage() {
   const { progress, markWordKnown, markWordPractice } = useProgress();
   const [selectedWord, setSelectedWord] = useState(wordWebs[0]);
-  const [filter, setFilter] = useState<"all" | "A1" | "A2" | "B1" | "B2">("all");
+  const [filter, setFilter] = useState<"all" | "A1" | "A2" | "B1" | "B2" | "C1">("all");
   const [search, setSearch] = useState("");
 
   const filtered = wordWebs.filter((w) => {
@@ -54,7 +54,7 @@ export default function VocabularyPage() {
                 />
               </div>
               <Filter className="w-5 h-5 text-gray-400" />
-              {(["all", "A1", "A2", "B1", "B2"] as const).map((l) => (
+              {(["all", "A1", "A2", "B1", "B2", "C1"] as const).map((l) => (
                 <button key={l} onClick={() => setFilter(l)}
                   className={`px-3 py-1 rounded-lg text-xs font-medium ${filter === l ? "bg-purple-100 text-purple-700" : "bg-gray-100 text-gray-600"}`}>
                   {l}

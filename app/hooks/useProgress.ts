@@ -1,9 +1,17 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { UserProgress } from "../types";
+import { UserProgress, LevelProgress } from "../types";
 
 const STORAGE_KEY = "english-flow-progress";
+
+const defaultCEFRProgress: Record<string, LevelProgress> = {
+  A1: { completed: 0, total: 10 },
+  A2: { completed: 0, total: 10 },
+  B1: { completed: 0, total: 10 },
+  B2: { completed: 0, total: 10 },
+  C1: { completed: 0, total: 10 },
+};
 
 const defaultProgress: UserProgress = {
   completedSituations: [],
@@ -15,13 +23,38 @@ const defaultProgress: UserProgress = {
   totalWordsLearned: 0,
   voiceAttempts: 0,
   confidenceLevel: 0,
+  aiCorrectionsCount: 0,
+  writingSamplesCount: 0,
+  estimatedLevel: "A1",
+  weakSkills: [],
+  lastRecommendedPractice: "",
+  writingImprovementScore: 0,
+  levelProgressByCEFR: defaultCEFRProgress,
 };
+
+function migrate(stored: any): UserProgress {
+  // Backward compatibility: fill missing fields with defaults
+  return {
+    ...defaultProgress,
+    ...stored,
+    levelProgressByCEFR: {
+      ...defaultCEFRProgress,
+      ...(stored.levelProgressByCEFR || {}),
+    },
+    weakSkills: stored.weakSkills || [],
+    lastRecommendedPractice: stored.lastRecommendedPractice || "",
+    estimatedLevel: stored.estimatedLevel || "A1",
+    aiCorrectionsCount: stored.aiCorrectionsCount || 0,
+    writingSamplesCount: stored.writingSamplesCount || 0,
+    writingImprovementScore: stored.writingImprovementScore || 0,
+  };
+}
 
 function load(): UserProgress {
   if (typeof window === "undefined") return defaultProgress;
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) return JSON.parse(stored);
+    if (stored) return migrate(JSON.parse(stored));
   } catch (e) { console.error(e); }
   return defaultProgress;
 }
@@ -81,6 +114,43 @@ export function useProgress() {
     setProgress(prev => ({ ...prev, confidenceLevel: Math.max(prev.confidenceLevel, level) }));
   }, []);
 
+  const saveAICorrection = useCallback((result: {
+    estimatedCEFR?: string;
+    weakSkills?: string[];
+    recommendedPractice?: string;
+    improvementScore?: number;
+  }) => {
+    setProgress(prev => {
+      const newCount = prev.aiCorrectionsCount + 1;
+      const newSamples = prev.writingSamplesCount + 1;
+      const level = result.estimatedCEFR || prev.estimatedLevel;
+      const weak = Array.from(new Set([...prev.weakSkills, ...(result.weakSkills || [])]));
+      const rec = result.recommendedPractice || prev.lastRecommendedPractice;
+      const score = result.improvementScore
+        ? Math.round((prev.writingImprovementScore * prev.writingSamplesCount + result.improvementScore) / newSamples)
+        : prev.writingImprovementScore;
+
+      const cefrProgress = { ...prev.levelProgressByCEFR };
+      if (level && cefrProgress[level]) {
+        cefrProgress[level] = {
+          ...cefrProgress[level],
+          completed: Math.min(cefrProgress[level].total, cefrProgress[level].completed + 1),
+        };
+      }
+
+      return {
+        ...prev,
+        aiCorrectionsCount: newCount,
+        writingSamplesCount: newSamples,
+        estimatedLevel: level,
+        weakSkills: weak,
+        lastRecommendedPractice: rec,
+        writingImprovementScore: score,
+        levelProgressByCEFR: cefrProgress,
+      };
+    });
+  }, []);
+
   const reset = useCallback(() => setProgress(defaultProgress), []);
 
   const getGameAccuracy = useCallback(() => {
@@ -91,6 +161,6 @@ export function useProgress() {
   return {
     progress, loaded,
     completeSituation, markWordKnown, markWordPractice,
-    saveGameScore, updateStreak, addVoiceAttempt, updateConfidence, reset, getGameAccuracy
+    saveGameScore, updateStreak, addVoiceAttempt, updateConfidence, saveAICorrection, reset, getGameAccuracy
   };
 }
